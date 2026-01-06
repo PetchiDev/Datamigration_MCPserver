@@ -1,0 +1,1128 @@
+{
+  "migration_history": [
+    {
+      "id": 1,
+      "migration_file": "001_core_tables.sql",
+      "executed_at": "2025-12-10T12:45:13.752Z",
+      "execution_time_ms": 370,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 2,
+      "migration_file": "002_controller_execution_tables.sql",
+      "executed_at": "2025-12-10T12:45:13.952Z",
+      "execution_time_ms": 181,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 3,
+      "migration_file": "003_ai_workflow_tables.sql",
+      "executed_at": "2025-12-10T12:45:14.200Z",
+      "execution_time_ms": 233,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 4,
+      "migration_file": "004_graph_database_tables.sql",
+      "executed_at": "2025-12-10T12:45:14.587Z",
+      "execution_time_ms": 369,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 5,
+      "migration_file": "005_user_access_management.sql",
+      "executed_at": "2025-12-10T12:45:16.063Z",
+      "execution_time_ms": 1458,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 6,
+      "migration_file": "006_api_rate_limiting.sql",
+      "executed_at": "2025-12-10T12:45:16.348Z",
+      "execution_time_ms": 266,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 7,
+      "migration_file": "007_conflict_resolution.sql",
+      "executed_at": "2025-12-10T12:45:16.685Z",
+      "execution_time_ms": 322,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 8,
+      "migration_file": "008_sync_lifecycle_tables.sql",
+      "executed_at": "2025-12-10T12:45:17.072Z",
+      "execution_time_ms": 377,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 9,
+      "migration_file": "009_triggers_views_functions.sql",
+      "executed_at": "2025-12-10T12:45:17.334Z",
+      "execution_time_ms": 246,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 11,
+      "migration_file": "011_enhanced_sso_support.sql",
+      "executed_at": "2025-12-10T12:45:17.705Z",
+      "execution_time_ms": 333,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 15,
+      "migration_file": "012_fix_user_identity.sql",
+      "executed_at": "2025-12-11T09:50:36.711Z",
+      "execution_time_ms": 141,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 17,
+      "migration_file": "013_seed_safety_and_history_fix.sql",
+      "executed_at": "2025-12-11T09:51:14.149Z",
+      "execution_time_ms": 108,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 10,
+      "migration_file": "010_seed_data.sql",
+      "executed_at": "2025-12-11T09:52:08.410Z",
+      "execution_time_ms": 232,
+      "status": "success",
+      "error_message": null
+    },
+    {
+      "id": 19,
+      "migration_file": "014_fix_timestamp_types.sql",
+      "executed_at": "2025-12-11T10:53:29.589Z",
+      "execution_time_ms": 731,
+      "status": "success",
+      "error_message": null
+    }
+  ],
+  "graph_relationships": [],
+  "graph_search_index": [],
+  "asset_migration_records": [
+    {
+      "id": 1,
+      "uuid": "f743bc09-3dca-4788-bc0d-1021de453fd9",
+      "asset_type": "video",
+      "controller_version": "v2.3.1",
+      "synchronisation_date": "2025-12-11T04:22:08.177Z",
+      "media_asset_name": "sample_news_video.mp4",
+      "media_asset_source": "Brightcove",
+      "direction": "Ingress",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "uuid": "b9c37e36-5126-41b3-8c30-062e3b40d183",
+      "asset_type": "image",
+      "controller_version": "v2.3.1",
+      "synchronisation_date": "2025-12-11T04:22:08.177Z",
+      "media_asset_name": "company_logo_2025.png",
+      "media_asset_source": "Cloudinary",
+      "direction": "Ingress",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "uuid": "fae71353-6974-4406-8e8d-0090cf4f9068",
+      "asset_type": "audio",
+      "controller_version": "v2.2.8",
+      "synchronisation_date": "2025-12-11T04:22:08.177Z",
+      "media_asset_name": "podcast_episode_001.mp3",
+      "media_asset_source": "Omnystudio",
+      "direction": "Ingress",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "uuid": "a0adf882-1353-44a1-ba70-2bff3dff3e90",
+      "asset_type": "text",
+      "controller_version": "v2.1.5",
+      "synchronisation_date": "2025-12-11T04:22:08.177Z",
+      "media_asset_name": "news_article_breaking.html",
+      "media_asset_source": "OneCMS",
+      "direction": "Ingress",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "asset_versions": [],
+  "media_assets": [
+    {
+      "id": 1,
+      "uuid": "1ef33768-cd25-4085-a40f-73394f4207b1",
+      "asset_name": "sample_news_video.mp4",
+      "asset_type": "video",
+      "file_format": "MP4",
+      "file_size_bytes": "157286400",
+      "storage_location": "s3://mediacorp-samples/videos/sample_news_video.mp4",
+      "source_system": "Brightcove",
+      "hash_value": "sha256:1c3a026a367f77dcf62476f5e3e519c5a160b10495170674410df4c76e29bda5",
+      "current_version": 1,
+      "is_active": true,
+      "lifecycle_status": "active",
+      "archived_at": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "uuid": "59aa4159-b001-440f-91d8-eaa7dd611a0a",
+      "asset_name": "company_logo_2025.png",
+      "asset_type": "image",
+      "file_format": "PNG",
+      "file_size_bytes": "2048576",
+      "storage_location": "s3://mediacorp-samples/images/company_logo_2025.png",
+      "source_system": "Cloudinary",
+      "hash_value": "sha256:0a4e941963b8b2071ed0e0c693a9e2ad52440a2f47b580acc32866388cbbf0ef",
+      "current_version": 1,
+      "is_active": true,
+      "lifecycle_status": "active",
+      "archived_at": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "uuid": "9eb6cd88-90f0-4e6d-ba74-cc4500506050",
+      "asset_name": "podcast_episode_001.mp3",
+      "asset_type": "audio",
+      "file_format": "MP3",
+      "file_size_bytes": "52428800",
+      "storage_location": "s3://mediacorp-samples/audio/podcast_episode_001.mp3",
+      "source_system": "Omnystudio",
+      "hash_value": "sha256:e39288968e843d6593e3807ded3fa9d09c4aab5f6d1a4766f1ac4296d083895f",
+      "current_version": 1,
+      "is_active": true,
+      "lifecycle_status": "active",
+      "archived_at": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "uuid": "1c75c850-af49-4286-ae49-100d161cdb2b",
+      "asset_name": "news_article_breaking.html",
+      "asset_type": "text",
+      "file_format": "HTML",
+      "file_size_bytes": "51200",
+      "storage_location": "s3://mediacorp-samples/text/news_article_breaking.html",
+      "source_system": "OneCMS",
+      "hash_value": "sha256:f70f7555982c4a0b75df5709c0192371c12a83faa27ae41640049f74916a0baf",
+      "current_version": 1,
+      "is_active": true,
+      "lifecycle_status": "active",
+      "archived_at": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "metadata_records": [
+    {
+      "id": 1,
+      "asset_id": 1,
+      "metadata_type": "ObjectDetection",
+      "metadata_key": "detected_objects",
+      "metadata_value": [
+        "person",
+        "microphone",
+        "desk"
+      ],
+      "confidence_score": "0.9200",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "asset_id": 1,
+      "metadata_type": "TextRecognition",
+      "metadata_key": "transcript",
+      "metadata_value": "Welcome to MediaCorp News. Today we discuss...",
+      "confidence_score": "0.8800",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "asset_id": 1,
+      "metadata_type": "Sentiment",
+      "metadata_key": "overall_sentiment",
+      "metadata_value": "positive",
+      "confidence_score": "0.7500",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "asset_id": 2,
+      "metadata_type": "BrandDetection",
+      "metadata_key": "detected_brands",
+      "metadata_value": [
+        "MediaCorp"
+      ],
+      "confidence_score": "0.9600",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 5,
+      "asset_id": 2,
+      "metadata_type": "ObjectDetection",
+      "metadata_key": "detected_objects",
+      "metadata_value": [
+        "logo",
+        "text"
+      ],
+      "confidence_score": "0.9400",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 6,
+      "asset_id": 3,
+      "metadata_type": "SpeakerIndexing",
+      "metadata_key": "speaker_count",
+      "metadata_value": 2,
+      "confidence_score": "0.8900",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 7,
+      "asset_id": 3,
+      "metadata_type": "Sentiment",
+      "metadata_key": "overall_sentiment",
+      "metadata_value": "neutral",
+      "confidence_score": "0.6700",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 8,
+      "asset_id": 4,
+      "metadata_type": "KnowledgeGraph",
+      "metadata_key": "extracted_entities",
+      "metadata_value": [
+        "Singapore",
+        "Election",
+        "Government"
+      ],
+      "confidence_score": "0.9100",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 9,
+      "asset_id": 4,
+      "metadata_type": "Sentiment",
+      "metadata_key": "overall_sentiment",
+      "metadata_value": "neutral",
+      "confidence_score": "0.7200",
+      "ai_workflow_id": null,
+      "version": 1,
+      "is_enriched": true,
+      "is_manual": false,
+      "status": "active",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "controller_executions": [],
+  "action_records": [],
+  "system_logs": [],
+  "ai_workflows": [
+    {
+      "id": 1,
+      "workflow_uuid": "9d73b488-18e6-43cd-98ca-a6d9c86168ac",
+      "workflow_name": "Video Content Analysis",
+      "workflow_type": "Preprocessing",
+      "applicable_modalities": [
+        "video"
+      ],
+      "workflow_definition": {
+        "steps": [
+          "ObjectDetection",
+          "FaceDetection",
+          "TextRecognition"
+        ],
+        "parallel": true
+      },
+      "is_active": true,
+      "preprocessing_rules": {
+        "triggers": {
+          "asset_type": "video",
+          "min_duration": 10
+        }
+      },
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "workflow_uuid": "9d2c137a-0378-4165-bf0c-08d8b81ca2aa",
+      "workflow_name": "Audio Speech Processing",
+      "workflow_type": "SpeakerIndexing",
+      "applicable_modalities": [
+        "audio",
+        "video"
+      ],
+      "workflow_definition": {
+        "steps": [
+          "SpeakerIndexing",
+          "TextRecognition",
+          "Sentiment"
+        ],
+        "sequential": false
+      },
+      "is_active": true,
+      "preprocessing_rules": {
+        "triggers": {
+          "has_audio": true,
+          "asset_type": [
+            "audio",
+            "video"
+          ]
+        }
+      },
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "workflow_uuid": "b37e372e-3cb9-4f40-989b-6b6bbdb30938",
+      "workflow_name": "Image Brand Detection",
+      "workflow_type": "BrandDetection",
+      "applicable_modalities": [
+        "image"
+      ],
+      "workflow_definition": {
+        "steps": [
+          "ObjectDetection",
+          "BrandDetection"
+        ],
+        "confidence_threshold": 0.7
+      },
+      "is_active": true,
+      "preprocessing_rules": {
+        "triggers": {
+          "asset_type": "image",
+          "min_resolution": "720p"
+        }
+      },
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "workflow_uuid": "dc18eee8-052d-4128-b05e-e46af44c42fb",
+      "workflow_name": "Text Sentiment Analysis",
+      "workflow_type": "Sentiment",
+      "applicable_modalities": [
+        "text"
+      ],
+      "workflow_definition": {
+        "steps": [
+          "TextRecognition",
+          "Sentiment",
+          "KnowledgeGraph"
+        ],
+        "language": "en"
+      },
+      "is_active": true,
+      "preprocessing_rules": {
+        "triggers": {
+          "asset_type": "text",
+          "min_length": 50
+        }
+      },
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 5,
+      "workflow_uuid": "e1317ee9-2b0d-47d4-8bea-b104d4e4a8ef",
+      "workflow_name": "Knowledge Graph Enrichment",
+      "workflow_type": "KnowledgeGraph",
+      "applicable_modalities": [
+        "text",
+        "video",
+        "audio"
+      ],
+      "workflow_definition": {
+        "steps": [
+          "KnowledgeGraph"
+        ],
+        "entity_extraction": true,
+        "relationship_mapping": true
+      },
+      "is_active": true,
+      "preprocessing_rules": {
+        "triggers": {
+          "has_text": true,
+          "metadata_exists": true
+        }
+      },
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "asset_workflow_executions": [],
+  "graph_nodes": [],
+  "user_sessions": [],
+  "access_logs": [],
+  "users": [
+    {
+      "id": 5,
+      "uuid": "a0203cfe-c9a5-4ac6-8005-9b3a7bb7dde8",
+      "sso_id": "google-123456789",
+      "email": "john.doe@mediacorp.com",
+      "full_name": "John Doe",
+      "user_role": "content_manager",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-10T12:45:17.372Z",
+      "updated_at": "2025-12-10T12:45:17.372Z",
+      "sso_provider": "google",
+      "sso_subject": "google-123456789",
+      "sso_metadata": null,
+      "profile_picture_url": "https://lh3.googleusercontent.com/a/default-user=s96-c",
+      "department": "Content Team",
+      "organization": "MediaCorp",
+      "email_verified": true
+    },
+    {
+      "id": 6,
+      "uuid": "e388fbc3-9a90-4316-8a10-41e98e6e1d33",
+      "sso_id": "live.com#someone@outlook.com",
+      "email": "jane.smith@mediacorp.com",
+      "full_name": "Jane Smith",
+      "user_role": "technical_user",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-10T12:45:17.372Z",
+      "updated_at": "2025-12-10T12:45:17.372Z",
+      "sso_provider": "microsoft",
+      "sso_subject": "live.com#someone@outlook.com",
+      "sso_metadata": null,
+      "profile_picture_url": "https://graph.microsoft.com/v1.0/me/photo/$value",
+      "department": "Engineering",
+      "organization": "MediaCorp",
+      "email_verified": true
+    },
+    {
+      "id": 7,
+      "uuid": "4e967e83-11f3-416c-b311-97383a85a323",
+      "sso_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "email": "admin@mediacorp.com",
+      "full_name": "System Admin",
+      "user_role": "admin",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-10T12:45:17.372Z",
+      "updated_at": "2025-12-10T12:45:17.372Z",
+      "sso_provider": "azure_ad",
+      "sso_subject": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "sso_metadata": null,
+      "profile_picture_url": null,
+      "department": "IT Operations",
+      "organization": "MediaCorp",
+      "email_verified": true
+    },
+    {
+      "id": 25,
+      "uuid": "9838f6ca-67f2-414f-9f62-f89fd75ddd06",
+      "sso_id": "tech-001",
+      "email": "api.user@mediacorp.com",
+      "full_name": "API Technical User",
+      "user_role": "technical_user",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-11T09:52:08.177Z",
+      "updated_at": "2025-12-11T09:52:08.177Z",
+      "sso_provider": null,
+      "sso_subject": null,
+      "sso_metadata": null,
+      "profile_picture_url": null,
+      "department": null,
+      "organization": "MediaCorp",
+      "email_verified": false
+    },
+    {
+      "id": 26,
+      "uuid": "a4a22f79-be65-488c-a3b2-12a48849315f",
+      "sso_id": "content-001",
+      "email": "content.manager@mediacorp.com",
+      "full_name": "Content Manager",
+      "user_role": "content_manager",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-11T09:52:08.177Z",
+      "updated_at": "2025-12-11T09:52:08.177Z",
+      "sso_provider": null,
+      "sso_subject": null,
+      "sso_metadata": null,
+      "profile_picture_url": null,
+      "department": null,
+      "organization": "MediaCorp",
+      "email_verified": false
+    },
+    {
+      "id": 27,
+      "uuid": "20431621-fb79-4b3d-abde-0482a365ff0e",
+      "sso_id": "viewer-001",
+      "email": "viewer@mediacorp.com",
+      "full_name": "Content Viewer",
+      "user_role": "viewer",
+      "is_active": true,
+      "last_login": null,
+      "created_at": "2025-12-11T09:52:08.177Z",
+      "updated_at": "2025-12-11T09:52:08.177Z",
+      "sso_provider": null,
+      "sso_subject": null,
+      "sso_metadata": null,
+      "profile_picture_url": null,
+      "department": null,
+      "organization": "MediaCorp",
+      "email_verified": false
+    },
+    {
+      "id": 29,
+      "uuid": "2b4f3eba-5fc8-47ea-9e35-0926176c6b9b",
+      "sso_id": "101172243314959990898",
+      "email": "petchidev22@gmail.com",
+      "full_name": "PETCHIAPPAN P",
+      "user_role": "viewer",
+      "is_active": true,
+      "last_login": "2025-12-11T10:57:37.698Z",
+      "created_at": "2025-12-11T10:57:37.698Z",
+      "updated_at": "2025-12-11T10:57:37.698Z",
+      "sso_provider": "google",
+      "sso_subject": "101172243314959990898",
+      "sso_metadata": {
+        "id": "101172243314959990898",
+        "name": "PETCHIAPPAN P",
+        "email": "petchidev22@gmail.com",
+        "locale": null,
+        "picture": "https://lh3.googleusercontent.com/a/ACg8ocISVGsbDvurwXSmT9DK5eg-7m5G3rbRyjP4rcRAiLNOlFQhaQ=s96-c",
+        "given_name": "PETCHIAPPAN",
+        "family_name": "P",
+        "verified_email": true
+      },
+      "profile_picture_url": "https://lh3.googleusercontent.com/a/ACg8ocISVGsbDvurwXSmT9DK5eg-7m5G3rbRyjP4rcRAiLNOlFQhaQ=s96-c",
+      "department": null,
+      "organization": "MediaCorp",
+      "email_verified": true
+    }
+  ],
+  "api_keys": [
+    {
+      "id": 1,
+      "key_uuid": "363c1846-3a17-4b55-8003-e3ca275b355a",
+      "user_id": 25,
+      "api_key_hash": "sha256:a22d682b5960cd2953a102d74397e98859f8bc2c1d490dbacb4ccfe5fa185065",
+      "key_name": "Development API Key",
+      "permissions": [
+        "read:assets",
+        "write:metadata",
+        "submit:media"
+      ],
+      "rate_limit_per_minute": 100,
+      "rate_limit_per_hour": 2000,
+      "is_active": true,
+      "expires_at": null,
+      "last_used_at": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "rate_limit_tracking": [],
+  "metadata_conflicts": [],
+  "conflict_resolution_history": [],
+  "metadata_version_history": [],
+  "sync_schedules": [
+    {
+      "id": 1,
+      "schedule_uuid": "78db6dcf-a3cb-4a00-ac09-6d9a3e809181",
+      "source_system": "Brightcove",
+      "sync_type": "both",
+      "interval_minutes": 15,
+      "is_active": true,
+      "last_run_at": "2025-12-11T04:07:08.177Z",
+      "next_run_at": "2025-12-11T04:37:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "schedule_uuid": "e0c13681-d9ba-4d74-817a-54e7299806f6",
+      "source_system": "Cloudinary",
+      "sync_type": "both",
+      "interval_minutes": 30,
+      "is_active": true,
+      "last_run_at": "2025-12-11T03:52:08.177Z",
+      "next_run_at": "2025-12-11T04:52:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "schedule_uuid": "e54be530-1f95-4431-afc4-161a36b83abc",
+      "source_system": "Omnystudio",
+      "sync_type": "both",
+      "interval_minutes": 20,
+      "is_active": true,
+      "last_run_at": "2025-12-11T04:02:08.177Z",
+      "next_run_at": "2025-12-11T04:42:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "schedule_uuid": "7d7f5229-b2ea-4f6e-aa76-5822e93c1f8f",
+      "source_system": "OneCMS",
+      "sync_type": "metadata",
+      "interval_minutes": 60,
+      "is_active": true,
+      "last_run_at": "2025-12-11T03:22:08.177Z",
+      "next_run_at": "2025-12-11T05:22:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 5,
+      "schedule_uuid": "be1e04a6-9111-4f91-bc94-d9cb567d2113",
+      "source_system": "Missy",
+      "sync_type": "media",
+      "interval_minutes": 45,
+      "is_active": true,
+      "last_run_at": "2025-12-11T03:37:08.177Z",
+      "next_run_at": "2025-12-11T05:07:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 6,
+      "schedule_uuid": "f8979dae-06ad-4bf5-97cf-3a70daa33f52",
+      "source_system": "Dalet",
+      "sync_type": "media",
+      "interval_minutes": 45,
+      "is_active": true,
+      "last_run_at": "2025-12-11T03:37:08.177Z",
+      "next_run_at": "2025-12-11T05:07:08.177Z",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "lifecycle_rules": [
+    {
+      "id": 1,
+      "rule_uuid": "335eacc9-ce75-4891-aba2-a2ff82728f07",
+      "rule_name": "Archive Old Videos",
+      "asset_type": "video",
+      "source_system": null,
+      "action_type": "archive",
+      "condition_rules": {
+        "conditions": {
+          "age_days": 365,
+          "access_count": {
+            "max": 10
+          }
+        }
+      },
+      "retention_days": 365,
+      "is_active": true,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "rule_uuid": "7383bb1b-3b16-4931-aefa-84ab76b586a1",
+      "rule_name": "Archive Old Images",
+      "asset_type": "image",
+      "source_system": null,
+      "action_type": "archive",
+      "condition_rules": {
+        "conditions": {
+          "age_days": 730,
+          "file_size": {
+            "min": "1MB"
+          }
+        }
+      },
+      "retention_days": 730,
+      "is_active": true,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "rule_uuid": "3cfe5eda-a6a5-4b5b-8490-55773ae69c62",
+      "rule_name": "Delete Archived Content",
+      "asset_type": null,
+      "source_system": null,
+      "action_type": "delete",
+      "condition_rules": {
+        "conditions": {
+          "archive_age_days": 2555,
+          "lifecycle_status": "archived"
+        }
+      },
+      "retention_days": 2555,
+      "is_active": true,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "rule_uuid": "0ff275eb-7e67-4058-9f9d-444ff7a99081",
+      "rule_name": "Archive Brightcove Temp Files",
+      "asset_type": "video",
+      "source_system": "Brightcove",
+      "action_type": "archive",
+      "condition_rules": {
+        "conditions": {
+          "tags": [
+            "temp",
+            "preview"
+          ],
+          "age_days": 90
+        }
+      },
+      "retention_days": 90,
+      "is_active": true,
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "asset_tags": [
+    {
+      "id": 1,
+      "asset_id": 1,
+      "tag_key": "broadcast_priority",
+      "tag_value": "high",
+      "tag_category": "operational",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 2,
+      "asset_id": 1,
+      "tag_key": "content_rating",
+      "tag_value": "general",
+      "tag_category": "descriptive",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 3,
+      "asset_id": 1,
+      "tag_key": "video_quality",
+      "tag_value": "1080p",
+      "tag_category": "technical",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 4,
+      "asset_id": 2,
+      "tag_key": "brand_usage",
+      "tag_value": "official",
+      "tag_category": "business",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 5,
+      "asset_id": 2,
+      "tag_key": "image_format",
+      "tag_value": "png",
+      "tag_category": "technical",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    },
+    {
+      "id": 6,
+      "asset_id": 2,
+      "tag_key": "usage_rights",
+      "tag_value": "internal",
+      "tag_category": "business",
+      "created_by": null,
+      "created_at": "2025-12-11T04:22:08.177Z"
+    }
+  ],
+  "deployment_records": [],
+  "v_api_usage_stats": [],
+  "data_sovereignty_compliance": [],
+  "v_active_assets_with_metadata": [
+    {
+      "id": 2,
+      "uuid": "59aa4159-b001-440f-91d8-eaa7dd611a0a",
+      "asset_name": "company_logo_2025.png",
+      "asset_type": "image",
+      "source_system": "Cloudinary",
+      "current_version": 1,
+      "lifecycle_status": "active",
+      "file_size_bytes": "2048576",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z",
+      "metadata": [
+        {
+          "is_enriched": true,
+          "metadata_key": "detected_objects",
+          "metadata_type": "ObjectDetection",
+          "metadata_value": [
+            "logo",
+            "text"
+          ],
+          "confidence_score": 0.94
+        },
+        {
+          "is_enriched": true,
+          "metadata_key": "detected_brands",
+          "metadata_type": "BrandDetection",
+          "metadata_value": [
+            "MediaCorp"
+          ],
+          "confidence_score": 0.96
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "uuid": "9eb6cd88-90f0-4e6d-ba74-cc4500506050",
+      "asset_name": "podcast_episode_001.mp3",
+      "asset_type": "audio",
+      "source_system": "Omnystudio",
+      "current_version": 1,
+      "lifecycle_status": "active",
+      "file_size_bytes": "52428800",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z",
+      "metadata": [
+        {
+          "is_enriched": true,
+          "metadata_key": "overall_sentiment",
+          "metadata_type": "Sentiment",
+          "metadata_value": "neutral",
+          "confidence_score": 0.67
+        },
+        {
+          "is_enriched": true,
+          "metadata_key": "speaker_count",
+          "metadata_type": "SpeakerIndexing",
+          "metadata_value": 2,
+          "confidence_score": 0.89
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "uuid": "1c75c850-af49-4286-ae49-100d161cdb2b",
+      "asset_name": "news_article_breaking.html",
+      "asset_type": "text",
+      "source_system": "OneCMS",
+      "current_version": 1,
+      "lifecycle_status": "active",
+      "file_size_bytes": "51200",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z",
+      "metadata": [
+        {
+          "is_enriched": true,
+          "metadata_key": "overall_sentiment",
+          "metadata_type": "Sentiment",
+          "metadata_value": "neutral",
+          "confidence_score": 0.72
+        },
+        {
+          "is_enriched": true,
+          "metadata_key": "extracted_entities",
+          "metadata_type": "KnowledgeGraph",
+          "metadata_value": [
+            "Singapore",
+            "Election",
+            "Government"
+          ],
+          "confidence_score": 0.91
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "uuid": "1ef33768-cd25-4085-a40f-73394f4207b1",
+      "asset_name": "sample_news_video.mp4",
+      "asset_type": "video",
+      "source_system": "Brightcove",
+      "current_version": 1,
+      "lifecycle_status": "active",
+      "file_size_bytes": "157286400",
+      "created_at": "2025-12-11T04:22:08.177Z",
+      "updated_at": "2025-12-11T04:22:08.177Z",
+      "metadata": [
+        {
+          "is_enriched": true,
+          "metadata_key": "overall_sentiment",
+          "metadata_type": "Sentiment",
+          "metadata_value": "positive",
+          "confidence_score": 0.75
+        },
+        {
+          "is_enriched": true,
+          "metadata_key": "transcript",
+          "metadata_type": "TextRecognition",
+          "metadata_value": "Welcome to MediaCorp News. Today we discuss...",
+          "confidence_score": 0.88
+        },
+        {
+          "is_enriched": true,
+          "metadata_key": "detected_objects",
+          "metadata_type": "ObjectDetection",
+          "metadata_value": [
+            "person",
+            "microphone",
+            "desk"
+          ],
+          "confidence_score": 0.92
+        }
+      ]
+    }
+  ],
+  "v_workflow_execution_status": [],
+  "v_conflict_summary": [],
+  "sso_login_attempts": [],
+  "sso_providers": [
+    {
+      "id": 1,
+      "provider_name": "google",
+      "provider_type": "oauth2",
+      "is_active": true,
+      "configuration": {
+        "scope": "openid email profile",
+        "auth_url": "https://accounts.google.com/o/oauth2/v2/auth",
+        "client_id": "${GOOGLE_CLIENT_ID}",
+        "token_url": "https://oauth2.googleapis.com/token",
+        "redirect_uri": "${BASE_URL}/auth/google/callback",
+        "userinfo_url": "https://www.googleapis.com/oauth2/v2/userinfo",
+        "client_secret": "${GOOGLE_CLIENT_SECRET}"
+      },
+      "created_at": "2025-12-10T07:15:17.372Z",
+      "updated_at": "2025-12-10T07:15:17.372Z"
+    },
+    {
+      "id": 2,
+      "provider_name": "microsoft",
+      "provider_type": "oauth2",
+      "is_active": true,
+      "configuration": {
+        "scope": "openid email profile",
+        "auth_url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        "client_id": "${MICROSOFT_CLIENT_ID}",
+        "token_url": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+        "redirect_uri": "${BASE_URL}/auth/microsoft/callback",
+        "userinfo_url": "https://graph.microsoft.com/v1.0/me",
+        "client_secret": "${MICROSOFT_CLIENT_SECRET}"
+      },
+      "created_at": "2025-12-10T07:15:17.372Z",
+      "updated_at": "2025-12-10T07:15:17.372Z"
+    },
+    {
+      "id": 3,
+      "provider_name": "azure_ad",
+      "provider_type": "oidc",
+      "is_active": true,
+      "configuration": {
+        "scope": "openid email profile",
+        "auth_url": "https://login.microsoftonline.com/${AZURE_TENANT_ID}/oauth2/v2.0/authorize",
+        "client_id": "${AZURE_CLIENT_ID}",
+        "tenant_id": "${AZURE_TENANT_ID}",
+        "token_url": "https://login.microsoftonline.com/${AZURE_TENANT_ID}/oauth2/v2.0/token",
+        "redirect_uri": "${BASE_URL}/auth/azure/callback",
+        "userinfo_url": "https://graph.microsoft.com/v1.0/me",
+        "client_secret": "${AZURE_CLIENT_SECRET}"
+      },
+      "created_at": "2025-12-10T07:15:17.372Z",
+      "updated_at": "2025-12-10T07:15:17.372Z"
+    },
+    {
+      "id": 4,
+      "provider_name": "mediacorp_ldap",
+      "provider_type": "ldap",
+      "is_active": true,
+      "configuration": {
+        "port": 389,
+        "server": "${LDAP_SERVER}",
+        "base_dn": "dc=mediacorp,dc=com",
+        "bind_dn": "${LDAP_BIND_DN}",
+        "user_filter": "(uid={username})",
+        "bind_password": "${LDAP_BIND_PASSWORD}",
+        "name_attribute": "displayName",
+        "email_attribute": "mail"
+      },
+      "created_at": "2025-12-10T07:15:17.372Z",
+      "updated_at": "2025-12-10T07:15:17.372Z"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "triggers": [
+    {
+      "table_name": "graph_nodes",
+      "trigger_name": "trigger_update_graph_search_vector",
+      "event": "INSERT",
+      "definition": "EXECUTE FUNCTION update_graph_search_vector()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "rate_limit_tracking",
+      "trigger_name": "trigger_update_api_key_usage",
+      "event": "INSERT",
+      "definition": "EXECUTE FUNCTION update_api_key_usage()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "metadata_conflicts",
+      "trigger_name": "trigger_log_conflict_resolution",
+      "event": "INSERT",
+      "definition": "EXECUTE FUNCTION log_conflict_resolution()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "graph_nodes",
+      "trigger_name": "trigger_update_graph_search_vector",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_graph_search_vector()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "rate_limit_tracking",
+      "trigger_name": "trigger_update_api_key_usage",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_api_key_usage()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "metadata_conflicts",
+      "trigger_name": "trigger_log_conflict_resolution",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION log_conflict_resolution()",
+      "timing": "AFTER"
+    },
+    {
+      "table_name": "media_assets",
+      "trigger_name": "update_media_assets_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "metadata_records",
+      "trigger_name": "update_metadata_records_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "users",
+      "trigger_name": "update_users_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "ai_workflows",
+      "trigger_name": "update_ai_workflows_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "graph_nodes",
+      "trigger_name": "update_graph_nodes_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "sync_schedules",
+      "trigger_name": "update_sync_schedules_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "lifecycle_rules",
+      "trigger_name": "update_lifecycle_rules_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "asset_migration_records",
+      "trigger_name": "update_asset_migration_records_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    },
+    {
+      "table_name": "sso_providers",
+      "trigger_name": "update_sso_providers_updated_at",
+      "event": "UPDATE",
+      "definition": "EXECUTE FUNCTION update_updated_at_column()",
+      "timing": "BEFORE"
+    }
+  ],
+  "functions": [
+    {
+      "function_name": "uuid_nil",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_nil()\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_nil$function$\n"
+    },
+    {
+      "function_name": "uuid_ns_dns",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_ns_dns()\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_ns_dns$function$\n"
+    },
+    {
+      "function_name": "uuid_ns_url",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_ns_url()\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_ns_url$function$\n"
+    },
+    {
+      "function_name": "uuid_ns_oid",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_ns_oid()\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_ns_oid$function$\n"
+    },
+    {
+      "function_name": "uuid_ns_x500",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_ns_x500()\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_ns_x500$function$\n"
+    },
+    {
+      "function_name": "uuid_generate_v1",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_generate_v1()\n RETURNS uuid\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_generate_v1$function$\n"
+    },
+    {
+      "function_name": "uuid_generate_v1mc",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_generate_v1mc()\n RETURNS uuid\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_generate_v1mc$function$\n"
+    },
+    {
+      "function_name": "uuid_generate_v3",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_generate_v3(namespace uuid, name text)\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_generate_v3$function$\n"
+    },
+    {
+      "function_name": "uuid_generate_v4",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_generate_v4()\n RETURNS uuid\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_generate_v4$function$\n"
+    },
+    {
+      "function_name": "uuid_generate_v5",
+      "definition": "CREATE OR REPLACE FUNCTION public.uuid_generate_v5(namespace uuid, name text)\n RETURNS uuid\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/uuid-ossp', $function$uuid_generate_v5$function$\n"
+    },
+    {
+      "function_name": "digest",
+      "definition": "CREATE OR REPLACE FUNCTION public.digest(text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_digest$function$\n"
+    },
+    {
+      "function_name": "digest",
+      "definition": "CREATE OR REPLACE FUNCTION public.digest(bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_digest$function$\n"
+    },
+    {
+      "function_name": "hmac",
+      "definition": "CREATE OR REPLACE FUNCTION public.hmac(text, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_hmac$function$\n"
+    },
+    {
+      "function_name": "hmac",
+      "definition": "CREATE OR REPLACE FUNCTION public.hmac(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_hmac$function$\n"
+    },
+    {
+      "function_name": "crypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.crypt(text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_crypt$function$\n"
+    },
+    {
+      "function_name": "gen_salt",
+      "definition": "CREATE OR REPLACE FUNCTION public.gen_salt(text)\n RETURNS text\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_gen_salt$function$\n"
+    },
+    {
+      "function_name": "gen_salt",
+      "definition": "CREATE OR REPLACE FUNCTION public.gen_salt(text, integer)\n RETURNS text\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_gen_salt_rounds$function$\n"
+    },
+    {
+      "function_name": "encrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.encrypt(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_encrypt$function$\n"
+    },
+    {
+      "function_name": "decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.decrypt(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_decrypt$function$\n"
+    },
+    {
+      "function_name": "encrypt_iv",
+      "definition": "CREATE OR REPLACE FUNCTION public.encrypt_iv(bytea, bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_encrypt_iv$function$\n"
+    },
+    {
+      "function_name": "decrypt_iv",
+      "definition": "CREATE OR REPLACE FUNCTION public.decrypt_iv(bytea, bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_decrypt_iv$function$\n"
+    },
+    {
+      "function_name": "gen_random_bytes",
+      "definition": "CREATE OR REPLACE FUNCTION public.gen_random_bytes(integer)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_random_bytes$function$\n"
+    },
+    {
+      "function_name": "gen_random_uuid",
+      "definition": "CREATE OR REPLACE FUNCTION public.gen_random_uuid()\n RETURNS uuid\n LANGUAGE c\n PARALLEL SAFE\nAS '$libdir/pgcrypto', $function$pg_random_uuid$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_encrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt(text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_encrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt_bytea(bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_encrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt(text, text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_encrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_encrypt_bytea(bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_encrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt(bytea, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_decrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt_bytea(bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt(bytea, text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_sym_decrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_sym_decrypt_bytea(bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_sym_decrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_encrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt(text, bytea)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_encrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt_bytea(bytea, bytea)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_encrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt(text, bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_encrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_encrypt_bytea(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_encrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt(bytea, bytea, text, text)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_text$function$\n"
+    },
+    {
+      "function_name": "pgp_pub_decrypt_bytea",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_pub_decrypt_bytea(bytea, bytea, text, text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_pub_decrypt_bytea$function$\n"
+    },
+    {
+      "function_name": "pgp_key_id",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_key_id(bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_key_id_w$function$\n"
+    },
+    {
+      "function_name": "armor",
+      "definition": "CREATE OR REPLACE FUNCTION public.armor(bytea)\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_armor$function$\n"
+    },
+    {
+      "function_name": "armor",
+      "definition": "CREATE OR REPLACE FUNCTION public.armor(bytea, text[], text[])\n RETURNS text\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_armor$function$\n"
+    },
+    {
+      "function_name": "dearmor",
+      "definition": "CREATE OR REPLACE FUNCTION public.dearmor(text)\n RETURNS bytea\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_dearmor$function$\n"
+    },
+    {
+      "function_name": "pgp_armor_headers",
+      "definition": "CREATE OR REPLACE FUNCTION public.pgp_armor_headers(text, OUT key text, OUT value text)\n RETURNS SETOF record\n LANGUAGE c\n IMMUTABLE PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pgp_armor_headers$function$\n"
+    },
+    {
+      "function_name": "fips_mode",
+      "definition": "CREATE OR REPLACE FUNCTION public.fips_mode()\n RETURNS boolean\n LANGUAGE c\n PARALLEL SAFE STRICT\nAS '$libdir/pgcrypto', $function$pg_check_fipsmode$function$\n"
+    },
+    {
+      "function_name": "update_graph_search_vector",
+      "definition": "CREATE OR REPLACE FUNCTION public.update_graph_search_vector()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\n        BEGIN\r\n            -- Update search vector when node is created or updated\r\n            INSERT INTO graph_search_index (node_id, search_vector, indexed_at)\r\n            VALUES (\r\n                NEW.id,\r\n                to_tsvector('english', COALESCE(NEW.label, '') || ' ' || COALESCE(NEW.properties::text, '')),\r\n                CURRENT_TIMESTAMP\r\n            )\r\n            ON CONFLICT (node_id) \r\n            DO UPDATE SET \r\n                search_vector = to_tsvector('english', COALESCE(NEW.label, '') || ' ' || COALESCE(NEW.properties::text, '')),\r\n                indexed_at = CURRENT_TIMESTAMP;\r\n            \r\n            RETURN NEW;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "cleanup_expired_sessions",
+      "definition": "CREATE OR REPLACE FUNCTION public.cleanup_expired_sessions()\n RETURNS integer\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            deleted_count INTEGER;\r\n        BEGIN\r\n            DELETE FROM user_sessions WHERE expires_at < CURRENT_TIMESTAMP;\r\n            GET DIAGNOSTICS deleted_count = ROW_COUNT;\r\n            RETURN deleted_count;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "check_rate_limit",
+      "definition": "CREATE OR REPLACE FUNCTION public.check_rate_limit(p_api_key_id integer, p_user_id integer, p_window_type character varying)\n RETURNS jsonb\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            current_window TIMESTAMP;\r\n            rate_limit INTEGER;\r\n            current_count INTEGER;\r\n            result JSONB;\r\n        BEGIN\r\n            -- Calculate current window start based on type\r\n            CASE p_window_type\r\n                WHEN 'minute' THEN\r\n                    current_window := date_trunc('minute', CURRENT_TIMESTAMP);\r\n                WHEN 'hour' THEN\r\n                    current_window := date_trunc('hour', CURRENT_TIMESTAMP);\r\n                WHEN 'day' THEN\r\n                    current_window := date_trunc('day', CURRENT_TIMESTAMP);\r\n                ELSE\r\n                    RAISE EXCEPTION 'Invalid window type: %', p_window_type;\r\n            END CASE;\r\n            \r\n            -- Get rate limit from api_keys table\r\n            IF p_api_key_id IS NOT NULL THEN\r\n                SELECT \r\n                    CASE p_window_type\r\n                        WHEN 'minute' THEN rate_limit_per_minute\r\n                        WHEN 'hour' THEN rate_limit_per_hour\r\n                        ELSE 10000 -- Default daily limit\r\n                    END\r\n                INTO rate_limit\r\n                FROM api_keys \r\n                WHERE id = p_api_key_id AND is_active = true;\r\n                \r\n                IF rate_limit IS NULL THEN\r\n                    RETURN jsonb_build_object(\r\n                        'allowed', false,\r\n                        'reason', 'Invalid or inactive API key',\r\n                        'limit', 0,\r\n                        'current', 0,\r\n                        'window_start', current_window\r\n                    );\r\n                END IF;\r\n            ELSE\r\n                -- Default limits for users without API keys\r\n                rate_limit := CASE p_window_type\r\n                    WHEN 'minute' THEN 30\r\n                    WHEN 'hour' THEN 500\r\n                    ELSE 5000\r\n                END;\r\n            END IF;\r\n            \r\n            -- Get or create current count\r\n            INSERT INTO rate_limit_tracking (api_key_id, user_id, window_start, window_type, request_count)\r\n            VALUES (p_api_key_id, p_user_id, current_window, p_window_type, 1)\r\n            ON CONFLICT (COALESCE(api_key_id, -1), COALESCE(user_id, -1), window_start, window_type)\r\n            DO UPDATE SET request_count = rate_limit_tracking.request_count + 1\r\n            RETURNING request_count INTO current_count;\r\n            \r\n            -- Check if limit exceeded\r\n            result := jsonb_build_object(\r\n                'allowed', current_count <= rate_limit,\r\n                'limit', rate_limit,\r\n                'current', current_count,\r\n                'remaining', GREATEST(0, rate_limit - current_count),\r\n                'window_start', current_window,\r\n                'window_type', p_window_type\r\n            );\r\n            \r\n            IF current_count > rate_limit THEN\r\n                result := result || jsonb_build_object('reason', 'Rate limit exceeded');\r\n            END IF;\r\n            \r\n            RETURN result;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "cleanup_old_rate_limits",
+      "definition": "CREATE OR REPLACE FUNCTION public.cleanup_old_rate_limits()\n RETURNS integer\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            deleted_count INTEGER;\r\n        BEGIN\r\n            -- Delete records older than 7 days\r\n            DELETE FROM rate_limit_tracking \r\n            WHERE created_at < CURRENT_TIMESTAMP - INTERVAL '7 days';\r\n            \r\n            GET DIAGNOSTICS deleted_count = ROW_COUNT;\r\n            RETURN deleted_count;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "update_api_key_usage",
+      "definition": "CREATE OR REPLACE FUNCTION public.update_api_key_usage()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\n        BEGIN\r\n            -- Update last_used_at when rate limit record is created/updated\r\n            IF NEW.api_key_id IS NOT NULL THEN\r\n                UPDATE api_keys \r\n                SET last_used_at = CURRENT_TIMESTAMP \r\n                WHERE id = NEW.api_key_id;\r\n            END IF;\r\n            \r\n            RETURN NEW;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "log_conflict_resolution",
+      "definition": "CREATE OR REPLACE FUNCTION public.log_conflict_resolution()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            action VARCHAR(50);\r\n            old_val JSONB;\r\n            new_val JSONB;\r\n        BEGIN\r\n            -- Determine action type based on what changed\r\n            IF TG_OP = 'INSERT' THEN\r\n                action := 'assigned';\r\n                new_val := jsonb_build_object('status', NEW.conflict_status, 'assigned_to', NEW.assigned_to);\r\n            ELSIF OLD.conflict_status != NEW.conflict_status THEN\r\n                action := 'status_changed';\r\n                old_val := jsonb_build_object('status', OLD.conflict_status);\r\n                new_val := jsonb_build_object('status', NEW.conflict_status);\r\n            ELSIF OLD.assigned_to IS DISTINCT FROM NEW.assigned_to THEN\r\n                action := 'assigned';\r\n                old_val := jsonb_build_object('assigned_to', OLD.assigned_to);\r\n                new_val := jsonb_build_object('assigned_to', NEW.assigned_to);\r\n            ELSIF NEW.resolved_at IS NOT NULL AND OLD.resolved_at IS NULL THEN\r\n                action := CASE NEW.conflict_status \r\n                    WHEN 'resolved' THEN 'resolved'\r\n                    WHEN 'rejected' THEN 'rejected'\r\n                    ELSE 'status_changed'\r\n                END;\r\n                new_val := jsonb_build_object('resolved_by', NEW.resolved_by, 'resolved_at', NEW.resolved_at);\r\n            ELSE\r\n                RETURN NEW; -- No significant change\r\n            END IF;\r\n            \r\n            -- Insert history record\r\n            INSERT INTO conflict_resolution_history (\r\n                conflict_id, action_type, performed_by, old_value, new_value, notes\r\n            ) VALUES (\r\n                NEW.id, \r\n                action, \r\n                COALESCE(NEW.resolved_by, NEW.assigned_to, 1), -- Default to system user if unknown\r\n                old_val, \r\n                new_val,\r\n                NEW.resolution_notes\r\n            );\r\n            \r\n            RETURN NEW;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "detect_metadata_conflict",
+      "definition": "CREATE OR REPLACE FUNCTION public.detect_metadata_conflict(p_asset_id integer, p_metadata_key character varying, p_new_value jsonb, p_conflict_type character varying DEFAULT 'value_mismatch'::character varying)\n RETURNS uuid\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            existing_value JSONB;\r\n            conflict_uuid UUID;\r\n        BEGIN\r\n            -- Get existing value\r\n            SELECT metadata_value INTO existing_value\r\n            FROM metadata_records \r\n            WHERE asset_id = p_asset_id \r\n            AND metadata_key = p_metadata_key \r\n            AND status = 'active'\r\n            ORDER BY created_at DESC\r\n            LIMIT 1;\r\n            \r\n            -- If no existing value, no conflict\r\n            IF existing_value IS NULL THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            \r\n            -- If values are the same, no conflict\r\n            IF existing_value = p_new_value THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            \r\n            -- Create conflict record\r\n            INSERT INTO metadata_conflicts (\r\n                conflict_uuid, asset_id, metadata_key, existing_value, \r\n                new_value, conflict_type, conflict_status\r\n            ) VALUES (\r\n                gen_random_uuid(), p_asset_id, p_metadata_key, existing_value,\r\n                p_new_value, p_conflict_type, 'pending'\r\n            ) RETURNING conflict_uuid INTO conflict_uuid;\r\n            \r\n            RETURN conflict_uuid;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "calculate_next_sync_run",
+      "definition": "CREATE OR REPLACE FUNCTION public.calculate_next_sync_run(p_schedule_id integer)\n RETURNS timestamp without time zone\n LANGUAGE plpgsql\nAS $function$\r\n        DECLARE\r\n            schedule_record RECORD;\r\n            next_run TIMESTAMP;\r\n        BEGIN\r\n            SELECT * INTO schedule_record \r\n            FROM sync_schedules \r\n            WHERE id = p_schedule_id;\r\n            \r\n            IF NOT FOUND THEN\r\n                RAISE EXCEPTION 'Schedule not found: %', p_schedule_id;\r\n            END IF;\r\n            \r\n            -- Calculate next run based on interval\r\n            IF schedule_record.last_run_at IS NULL THEN\r\n                next_run := CURRENT_TIMESTAMP;\r\n            ELSE\r\n                next_run := schedule_record.last_run_at + (schedule_record.interval_minutes || ' minutes')::INTERVAL;\r\n            END IF;\r\n            \r\n            -- Update the schedule\r\n            UPDATE sync_schedules \r\n            SET next_run_at = next_run \r\n            WHERE id = p_schedule_id;\r\n            \r\n            RETURN next_run;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "check_lifecycle_rules",
+      "definition": "CREATE OR REPLACE FUNCTION public.check_lifecycle_rules()\n RETURNS TABLE(asset_id integer, rule_id integer, action_type character varying, rule_name character varying)\n LANGUAGE plpgsql\nAS $function$\r\n        BEGIN\r\n            RETURN QUERY\r\n            SELECT \r\n                ma.id as asset_id,\r\n                lr.id as rule_id,\r\n                lr.action_type,\r\n                lr.rule_name\r\n            FROM media_assets ma\r\n            CROSS JOIN lifecycle_rules lr\r\n            WHERE lr.is_active = true\r\n            AND (lr.asset_type IS NULL OR ma.asset_type = lr.asset_type)\r\n            AND (lr.source_system IS NULL OR ma.source_system = lr.source_system)\r\n            AND CASE lr.action_type\r\n                WHEN 'archive' THEN \r\n                    ma.lifecycle_status = 'active' AND \r\n                    ma.created_at < CURRENT_TIMESTAMP - (COALESCE(lr.retention_days, 365) || ' days')::INTERVAL\r\n                WHEN 'delete' THEN \r\n                    ma.lifecycle_status = 'archived' AND \r\n                    ma.archived_at < CURRENT_TIMESTAMP - (COALESCE(lr.retention_days, 2555) || ' days')::INTERVAL  -- 7 years default\r\n                WHEN 'retrieve' THEN \r\n                    ma.lifecycle_status = 'archived'\r\n                ELSE false\r\n            END;\r\n        END;\r\n        $function$\n"
+    },
+    {
+      "function_name": "update_updated_at_column",
+      "definition": "CREATE OR REPLACE FUNCTION public.update_updated_at_column()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        NEW.updated_at = CURRENT_TIMESTAMP;\r\n        RETURN NEW;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "get_asset_statistics",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_asset_statistics(p_date_from timestamp without time zone DEFAULT NULL::timestamp without time zone, p_date_to timestamp without time zone DEFAULT NULL::timestamp without time zone)\n RETURNS TABLE(total_assets bigint, assets_by_type jsonb, assets_by_source jsonb, assets_by_lifecycle_status jsonb, total_size_bytes bigint, avg_size_bytes numeric)\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        RETURN QUERY\r\n        WITH asset_stats AS (\r\n            SELECT \r\n                ma.asset_type,\r\n                ma.source_system,\r\n                ma.lifecycle_status,\r\n                ma.file_size_bytes\r\n            FROM media_assets ma\r\n            WHERE ma.is_active = true\r\n            AND (p_date_from IS NULL OR ma.created_at >= p_date_from)\r\n            AND (p_date_to IS NULL OR ma.created_at <= p_date_to)\r\n        )\r\n        SELECT \r\n            COUNT(*)::BIGINT as total_assets,\r\n            jsonb_object_agg(\r\n                stats_by_type.asset_type, \r\n                stats_by_type.count\r\n            ) as assets_by_type,\r\n            jsonb_object_agg(\r\n                stats_by_source.source_system, \r\n                stats_by_source.count\r\n            ) as assets_by_source,\r\n            jsonb_object_agg(\r\n                stats_by_status.lifecycle_status, \r\n                stats_by_status.count\r\n            ) as assets_by_lifecycle_status,\r\n            COALESCE(SUM(ast.file_size_bytes), 0)::BIGINT as total_size_bytes,\r\n            COALESCE(AVG(ast.file_size_bytes), 0) as avg_size_bytes\r\n        FROM asset_stats ast\r\n        CROSS JOIN (\r\n            SELECT asset_type, COUNT(*) as count\r\n            FROM asset_stats\r\n            GROUP BY asset_type\r\n        ) stats_by_type\r\n        CROSS JOIN (\r\n            SELECT source_system, COUNT(*) as count\r\n            FROM asset_stats\r\n            GROUP BY source_system\r\n        ) stats_by_source\r\n        CROSS JOIN (\r\n            SELECT lifecycle_status, COUNT(*) as count\r\n            FROM asset_stats\r\n            GROUP BY lifecycle_status\r\n        ) stats_by_status;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "search_assets",
+      "definition": "CREATE OR REPLACE FUNCTION public.search_assets(p_search_term text, p_asset_type character varying DEFAULT NULL::character varying, p_source_system character varying DEFAULT NULL::character varying, p_limit integer DEFAULT 50)\n RETURNS TABLE(asset_id integer, asset_uuid uuid, asset_name character varying, asset_type character varying, source_system character varying, relevance_score real)\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        RETURN QUERY\r\n        SELECT \r\n            ma.id,\r\n            ma.uuid,\r\n            ma.asset_name,\r\n            ma.asset_type,\r\n            ma.source_system,\r\n            GREATEST(\r\n                ts_rank(to_tsvector('english', ma.asset_name), plainto_tsquery('english', p_search_term)),\r\n                COALESCE(\r\n                    MAX(ts_rank(\r\n                        to_tsvector('english', COALESCE(mr.metadata_value::text, '')), \r\n                        plainto_tsquery('english', p_search_term)\r\n                    )), \r\n                    0\r\n                )\r\n            ) AS relevance_score\r\n        FROM media_assets ma\r\n        LEFT JOIN metadata_records mr ON ma.id = mr.asset_id AND mr.status = 'active'\r\n        WHERE ma.is_active = true\r\n        AND (p_asset_type IS NULL OR ma.asset_type = p_asset_type)\r\n        AND (p_source_system IS NULL OR ma.source_system = p_source_system)\r\n        AND (\r\n            to_tsvector('english', ma.asset_name) @@ plainto_tsquery('english', p_search_term)\r\n            OR EXISTS (\r\n                SELECT 1 FROM metadata_records mr2 \r\n                WHERE mr2.asset_id = ma.id \r\n                AND mr2.status = 'active'\r\n                AND to_tsvector('english', COALESCE(mr2.metadata_value::text, '')) @@ plainto_tsquery('english', p_search_term)\r\n            )\r\n        )\r\n        GROUP BY ma.id, ma.uuid, ma.asset_name, ma.asset_type, ma.source_system\r\n        ORDER BY relevance_score DESC\r\n        LIMIT p_limit;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "get_workflow_performance",
+      "definition": "CREATE OR REPLACE FUNCTION public.get_workflow_performance(p_days_back integer DEFAULT 7)\n RETURNS TABLE(workflow_name character varying, workflow_type character varying, total_executions bigint, successful_executions bigint, failed_executions bigint, success_rate numeric, avg_duration_ms numeric, min_duration_ms integer, max_duration_ms integer)\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        RETURN QUERY\r\n        SELECT \r\n            aw.workflow_name,\r\n            aw.workflow_type,\r\n            COUNT(*)::BIGINT as total_executions,\r\n            COUNT(CASE WHEN awe.execution_status = 'completed' THEN 1 END)::BIGINT as successful_executions,\r\n            COUNT(CASE WHEN awe.execution_status = 'failed' THEN 1 END)::BIGINT as failed_executions,\r\n            ROUND(\r\n                COUNT(CASE WHEN awe.execution_status = 'completed' THEN 1 END)::NUMERIC * 100.0 / \r\n                NULLIF(COUNT(*), 0), \r\n                2\r\n            ) as success_rate,\r\n            ROUND(AVG(awe.duration_ms), 2) as avg_duration_ms,\r\n            MIN(awe.duration_ms) as min_duration_ms,\r\n            MAX(awe.duration_ms) as max_duration_ms\r\n        FROM ai_workflows aw\r\n        JOIN asset_workflow_executions awe ON aw.id = awe.workflow_id\r\n        WHERE awe.created_at >= CURRENT_TIMESTAMP - (p_days_back || ' days')::INTERVAL\r\n        GROUP BY aw.workflow_name, aw.workflow_type\r\n        ORDER BY total_executions DESC;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "log_sso_login_attempt",
+      "definition": "CREATE OR REPLACE FUNCTION public.log_sso_login_attempt(p_provider character varying, p_subject character varying, p_email character varying, p_ip_address inet, p_user_agent text, p_success boolean, p_error_message text DEFAULT NULL::text, p_user_id integer DEFAULT NULL::integer)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        INSERT INTO sso_login_attempts (\r\n            sso_provider, sso_subject, email, ip_address, \r\n            user_agent, success, error_message, user_id\r\n        ) VALUES (\r\n            p_provider, p_subject, p_email, p_ip_address,\r\n            p_user_agent, p_success, p_error_message, p_user_id\r\n        );\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "find_or_create_sso_user",
+      "definition": "CREATE OR REPLACE FUNCTION public.find_or_create_sso_user(p_provider character varying, p_subject character varying, p_email character varying, p_full_name character varying, p_profile_picture text DEFAULT NULL::text, p_department character varying DEFAULT NULL::character varying, p_sso_metadata jsonb DEFAULT NULL::jsonb)\n RETURNS TABLE(user_id integer, is_new_user boolean)\n LANGUAGE plpgsql\nAS $function$\r\n    DECLARE\r\n        existing_user_id INTEGER;\r\n        new_user_id INTEGER;\r\n    BEGIN\r\n        -- Try to find existing user by SSO provider + subject\r\n        SELECT id INTO existing_user_id \r\n        FROM users \r\n        WHERE sso_provider = p_provider AND sso_subject = p_subject;\r\n        \r\n        IF existing_user_id IS NOT NULL THEN\r\n            -- Update existing user info\r\n            UPDATE users SET \r\n                email = p_email,\r\n                full_name = COALESCE(p_full_name, full_name),\r\n                profile_picture_url = COALESCE(p_profile_picture, profile_picture_url),\r\n                department = COALESCE(p_department, department),\r\n                sso_metadata = COALESCE(p_sso_metadata, sso_metadata),\r\n                last_login = CURRENT_TIMESTAMP,\r\n                email_verified = true\r\n            WHERE id = existing_user_id;\r\n            \r\n            RETURN QUERY SELECT existing_user_id, false;\r\n        ELSE\r\n            -- Try to find by email (user might exist with different SSO)\r\n            SELECT id INTO existing_user_id \r\n            FROM users \r\n            WHERE email = p_email;\r\n            \r\n            IF existing_user_id IS NOT NULL THEN\r\n                -- Update existing user with SSO info\r\n                UPDATE users SET \r\n                    sso_provider = p_provider,\r\n                    sso_subject = p_subject,\r\n                    full_name = COALESCE(p_full_name, full_name),\r\n                    profile_picture_url = COALESCE(p_profile_picture, profile_picture_url),\r\n                    department = COALESCE(p_department, department),\r\n                    sso_metadata = p_sso_metadata,\r\n                    last_login = CURRENT_TIMESTAMP,\r\n                    email_verified = true\r\n                WHERE id = existing_user_id;\r\n                \r\n                RETURN QUERY SELECT existing_user_id, false;\r\n            ELSE\r\n                -- Create new user\r\n                INSERT INTO users (\r\n                    sso_provider, sso_subject, email, full_name,\r\n                    profile_picture_url, department, sso_metadata,\r\n                    user_role, email_verified, last_login\r\n                ) VALUES (\r\n                    p_provider, p_subject, p_email, p_full_name,\r\n                    p_profile_picture, p_department, p_sso_metadata,\r\n                    'viewer', true, CURRENT_TIMESTAMP\r\n                ) RETURNING id INTO new_user_id;\r\n                \r\n                RETURN QUERY SELECT new_user_id, true;\r\n            END IF;\r\n        END IF;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "validate_seed_data",
+      "definition": "CREATE OR REPLACE FUNCTION public.validate_seed_data()\n RETURNS TABLE(table_name text, record_count bigint, status text)\n LANGUAGE plpgsql\nAS $function$\r\n    BEGIN\r\n        -- Check core tables\r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'users') THEN\r\n            RETURN QUERY SELECT 'users'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM users;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'media_assets') THEN\r\n            RETURN QUERY SELECT 'media_assets'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM media_assets;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'ai_workflows') THEN\r\n            RETURN QUERY SELECT 'ai_workflows'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM ai_workflows;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'sync_schedules') THEN\r\n            RETURN QUERY SELECT 'sync_schedules'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM sync_schedules;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'lifecycle_rules') THEN\r\n            RETURN QUERY SELECT 'lifecycle_rules'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM lifecycle_rules;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'metadata_records') THEN\r\n            RETURN QUERY SELECT 'metadata_records'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM metadata_records;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'asset_tags') THEN\r\n            RETURN QUERY SELECT 'asset_tags'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM asset_tags;\r\n        END IF;\r\n        \r\n        IF EXISTS (SELECT FROM pg_tables WHERE tablename = 'api_keys') THEN\r\n            RETURN QUERY SELECT 'api_keys'::TEXT, COUNT(*)::BIGINT, 'OK'::TEXT FROM api_keys;\r\n        END IF;\r\n    END;\r\n    $function$\n"
+    },
+    {
+      "function_name": "log_migration",
+      "definition": "CREATE OR REPLACE FUNCTION public.log_migration(p_migration_file character varying, p_status character varying, p_execution_time_ms integer DEFAULT NULL::integer, p_error_message text DEFAULT NULL::text)\n RETURNS void\n LANGUAGE plpgsql\nAS $function$\n            BEGIN\n                INSERT INTO migration_history (migration_file, status, execution_time_ms, error_message)\n                VALUES (p_migration_file, p_status, p_execution_time_ms, p_error_message)\n                ON CONFLICT (migration_file) \n                DO UPDATE SET \n                    executed_at = CURRENT_TIMESTAMP,\n                    status = EXCLUDED.status,\n                    execution_time_ms = EXCLUDED.execution_time_ms,\n                    error_message = EXCLUDED.error_message;\n            END;\n            $function$\n"
+    }
+  ]
+}
